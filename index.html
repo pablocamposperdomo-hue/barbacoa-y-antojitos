@@ -2,6 +2,39 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<script>
+/* Anti-cache L.A.M.: al entrar/recargar/volver, revisa version.txt sin cache;
+   si hay version nueva, recarga con ?v= para no ver pagina vieja. */
+(function(){
+  var V="20261214-191845";
+  window.__LAM_VERSION=V;
+  try{
+    if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}
+    if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}
+  }catch(e){}
+  function check(){
+    fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():null;}).then(function(t){
+      if(!t)return; t=t.trim();
+      if(t&&t!==V){
+        var key="lam-retry-"+t, n=0;
+        try{n=parseInt(sessionStorage.getItem(key)||"0",10)||0;}catch(e){}
+        if(n>=2)return;
+        try{sessionStorage.setItem(key,String(n+1));}catch(e){}
+        var u=new URL(location.href);
+        u.searchParams.set("v",t);
+        u.searchParams.set("r",String(Date.now()));
+        location.replace(u.toString());
+      }
+    }).catch(function(){});
+  }
+  window.addEventListener("pageshow",function(e){if(e.persisted){location.reload();}else{check();}});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)check();});
+  check();
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="L.A.M. Barbacoa domingos de 8 a.m. a 4 p.m. y Antojitos Nocturnos viernes a domingo de 5 a 11 p.m. Haz tu pedido y envíalo directo por WhatsApp al 231 206 53 02.">
